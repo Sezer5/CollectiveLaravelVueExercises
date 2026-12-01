@@ -88,6 +88,7 @@
             class="btn btn-outline-secondary btn-sm"
             type="button"
             to="/login"
+            v-if="!authStore.isLoggedIn"
           >
             Login
           </router-link>
@@ -95,11 +96,12 @@
             class="btn btn-outline-secondary btn-sm"
             type="button"
             to="/register"
+            v-if="!authStore.isLoggedIn"
           >
             Register
           </router-link>
 
-          <div class="dropdown">
+          <div class="dropdown" v-if="authStore.isLoggedIn">
             <button
               class="btn btn-outline-secondary btn-sm dropdown-toggle"
               type="button"
@@ -107,13 +109,17 @@
               data-bs-toggle="dropdown"
               aria-expanded="false"
             >
-              Hesap
+              <i class="bi bi-person-fill"></i> {{ authStore.user?.name }}
             </button>
             <ul
               class="dropdown-menu dropdown-menu-lg-end border-light-subtle shadow-sm"
               aria-labelledby="rightNavbarDropdown"
             >
-              <li><a class="dropdown-item" href="#">Profilim</a></li>
+              <li>
+                <router-link class="dropdown-item" to="/profile"
+                  >Profilim</router-link
+                >
+              </li>
               <li><a class="dropdown-item" href="#">Ayarlar</a></li>
               <li><hr class="dropdown-divider" /></li>
               <li>
@@ -134,7 +140,7 @@
 <script setup>
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useCartStore } from "@/stores/useCartStore";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import Spinner from "./Spinner.vue";
 import axios from "axios";
 import { BASE_URL, headersConfig } from "@/helpers/config";
@@ -169,6 +175,26 @@ const logoutUser = async () => {
     authStore.isLoading = false;
   }
 };
+
+const currentUser = async () => {
+  try {
+    const response = await axios.get(
+      `${BASE_URL}/api/user`,
+      headersConfig(authStore.access_token)
+    );
+    authStore.setUser(response.data.user);
+    authStore.setAccessToken(response.data.access_token);
+    authStore.setRoles(response.data.user.roles);
+    authStore.setIsLoggedIn();
+  } catch (error) {
+    logoutUser();
+    console.log(error);
+  }
+};
+
+onMounted(() => {
+  currentUser();
+});
 </script>
 
 <style scoped>

@@ -2,6 +2,7 @@
   <nav
     class="navbar navbar-expand-lg bg-body-tertiary border border-3 mb-3 shadow"
   >
+    <Spinner :isLoading="authStore.isLoading" />
     <div class="container-fluid">
       <a class="navbar-brand" href="/">Navbar</a>
       <button
@@ -20,10 +21,10 @@
           <li class="nav-item">
             <a class="nav-link active" aria-current="page" href="/">Home</a>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" v-if="!authStore.isLoggedIn">
             <router-link class="nav-link" to="/register">Register</router-link>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" v-if="!authStore.isLoggedIn">
             <router-link class="nav-link" to="/login">Login</router-link>
           </li>
           <li class="nav-item dropdown">
@@ -56,7 +57,7 @@
               Search
             </button>
           </form>
-          <div>
+          <div v-if="authStore.isLoggedIn">
             <div class="dropdown mx-1">
               <button
                 class="btn btn-outline-success dropdown-toggle"
@@ -64,12 +65,22 @@
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
               >
-                <i class="bi bi-person-fill"></i> User
+                <i class="bi bi-person-fill"></i> {{ authStore.user?.name }}
               </button>
               <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#">Action</a></li>
-                <li><a class="dropdown-item" href="#">Action two</a></li>
-                <li><a class="dropdown-item" href="#">Action three</a></li>
+                <li>
+                  <router-link class="dropdown-item" to="/profile"
+                    ><i class="bi bi-person"></i> Profile</router-link
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item text-danger"
+                    href="#"
+                    @click="logoutUser()"
+                    ><i class="bi bi-box-arrow-right"></i> Logout</a
+                  >
+                </li>
               </ul>
             </div>
           </div>
@@ -80,6 +91,57 @@
 </template>
 
 <script setup>
+import { useAuthstore } from "@/stores/useAuthStore";
+import Spinner from "./Spinner.vue";
+import axios from "axios";
+import { BASE_URL, headersConfig } from "@/helpers/config";
+import { useRouter } from "vue-router";
+import { useToast } from "vue-toastification";
+import { onMounted } from "vue";
+
+const authStore = useAuthstore();
+const router = useRouter();
+const toast = useToast();
+
+const logoutUser = async () => {
+  authStore.isLoading = true;
+  try {
+    const response = await axios.get(
+      `${BASE_URL}/api/user/logout`,
+      headersConfig(authStore.access_token)
+    );
+    authStore.clearAuth();
+    toast.success("User logged out successfully", {
+      timeout: 2000,
+    });
+    router.push("/login");
+  } catch (error) {
+    console.log(error);
+  } finally {
+    authStore.isLoading = false;
+  }
+};
+
+const takeCurrentUser = async () => {
+  try {
+    const response = await axios.get(
+      `${BASE_URL}/api/user`,
+      headersConfig(authStore.access_token)
+    );
+    authStore.setUser(response.data.user);
+    authStore.setToken(response.data.access_token);
+    authStore.setRoles(response.data.user.roles);
+    authStore.setLoggedIn();
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+onMounted(() => {
+  if (authStore.isLoggedIn) {
+    takeCurrentUser();
+  }
+});
 </script>
 
 <style scoped>

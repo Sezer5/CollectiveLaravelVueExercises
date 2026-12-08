@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex-shrink-0 p-3 bg-light border border-3 shadow"
+    class="flex-shrink-0 p-3 bg-light border border-3 shadow vh-100"
     style="width: 280px"
   >
     <a

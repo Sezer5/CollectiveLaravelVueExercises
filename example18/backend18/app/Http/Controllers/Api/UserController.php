@@ -31,12 +31,12 @@ class UserController extends Controller
             if (!$user || !Hash::check($request->password, $user->password)) {
                 return response()->json([
                     'error' => 'These credentials do not match our records'
-                ]);
+                ], 401);
             } else {
                 return response()->json([
                     'user' => UserResource::make($user->load('roles')),
-                    'access_token' => $request->createToken('new_user')->plainTextToken,
-                    'message' => 'These credentials do not match our records'
+                    'access_token' => $user->createToken('new_user')->plainTextToken,
+                    'message' => 'User logged in successfully'
                 ]);
             }
         }

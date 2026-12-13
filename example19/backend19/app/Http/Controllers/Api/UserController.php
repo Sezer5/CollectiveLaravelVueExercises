@@ -31,7 +31,7 @@ class UserController extends Controller
             if (!$user || !Hash::check($request->password, $user->password)) {
                 return response()->json([
                     'error' => 'These credentials do not match our records'
-                ]);
+                ], 401);
             } else {
                 return response()->json([
                     'user' => UserResource::make($user->load('roles')),

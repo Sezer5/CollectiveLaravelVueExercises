@@ -43,7 +43,40 @@ class UserController extends Controller
         }
     }
 
-    public function update(Request $request) {}
+    public function update(Request $request) {
+        $user = $request->user();
+        if($request->profile_image){
+
+            if($user->profile_image){
+                $this->deleteImage($user->profile_image);
+            }
+
+            $imagePath = $this->saveImage($request->file('profile_image'));
+
+            $user->update([
+                'profile_image' => $imagePath
+            ]);
+
+            return response()->json([
+                'user' => UserResource::make($user->load('roles')),
+                'message' => 'User profile image changed'
+            ]);
+
+        }else{
+
+        $user->update([
+                'address' => $request->address,
+                'country' => $request->country,
+                'zip_code' => $request->zip_code
+            ]);
+
+            return response()->json([
+                'user' => UserResource::make($user->load('roles')),
+                'message' => 'User profile image changed'
+            ]);
+
+        }
+    }
 
     public function logout(Request $request)
     {

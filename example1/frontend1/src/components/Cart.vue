@@ -1,7 +1,12 @@
 <template>
   <div>
     <Navbar />
-    <div class="card p-3">
+    <div v-if="cartStore.cartItems.length == 0" class="mt-2">
+      <div class="alert alert-info">
+        <h2>Cart is empty</h2>
+      </div>
+    </div>
+    <div class="card p-3" v-else>
       <div class="table-responsive">
         <table class="table table-bordered">
           <thead>

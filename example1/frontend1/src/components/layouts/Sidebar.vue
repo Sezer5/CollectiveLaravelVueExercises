@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="flex-shrink-0 p-3 bg-light border border-black shadow" style="width: 280px;">
+    <div class="flex-shrink-0 p-3 bg-light border border-black shadow vh-100" style="width: 280px;">
       <a href="/" class="d-flex align-items-center pb-3 mb-3 link-body-emphasis text-decoration-none border-bottom">
         <svg class="bi pe-none me-2" width="30" height="24" aria-hidden="true">
           <use xlink:href="#bootstrap"></use>

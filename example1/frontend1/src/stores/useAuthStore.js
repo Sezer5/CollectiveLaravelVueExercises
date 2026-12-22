@@ -6,7 +6,8 @@ export const useAuthStore = defineStore('auth', {
     access_token:"",
     roles:[],
     validationErrors:null,
-    isLoggedIn:false
+    isLoggedIn:false,
+    isLoading:false
    }),
   persist:{
     storage:sessionStorage,

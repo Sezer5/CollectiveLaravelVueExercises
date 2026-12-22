@@ -27,7 +27,7 @@ class UserController extends Controller
 
     public function auth(AuthUserRequest $request)
     {
-        if ($request->validated) {
+        if ($request->validated()) {
             $user = User::whereEmail($request->email)->first();
             if (!$user || !Hash::check($request->password, $user->password)) {
                 return response()->json([
@@ -46,34 +46,38 @@ class UserController extends Controller
     public function update(Request $request) {
         $user = $request->user();
         if($request->profile_image){
+            $request->validate([
+                'profile_image' => 'image|mimes:png,jpg,jpeg,webp|max:2048'
+            ]);
 
-            if($user->profile_image){
+            if($request->user()->profile_image){
                 $this->deleteImage($user->profile_image);
             }
 
-            $imagePath = $this->saveImage($request->file('profile_image'));
+            $image_path = $this->saveImage($request->file('profile_image'));
+            
 
-            $user->update([
-                'profile_image' => $imagePath
+            $request->user()->update([
+                'profile_image' => $image_path
             ]);
 
             return response()->json([
-                'user' => UserResource::make($user->load('roles')),
-                'message' => 'User profile image changed'
-            ]);
+                    'user' => UserResource::make($user->load('roles')),
+                    'message' => 'User image changed successfully'
+                ]);
 
         }else{
 
-        $user->update([
+            $user->update([
                 'address' => $request->address,
                 'country' => $request->country,
                 'zip_code' => $request->zip_code
             ]);
 
             return response()->json([
-                'user' => UserResource::make($user->load('roles')),
-                'message' => 'User profile image changed'
-            ]);
+                    'user' => UserResource::make($user->load('roles')),
+                    'message' => 'User image changed successfully'
+                ]);
 
         }
     }

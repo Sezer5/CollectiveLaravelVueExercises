@@ -8,20 +8,23 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
+          <router-link class="nav-link active" aria-current="page" to="/login">Login</router-link>
+        </li>
+        <li class="nav-item">
+          <router-link class="nav-link active" aria-current="page" to="/register">Register</router-link>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#">Link</a>
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Dropdown
+            <i class="bi bi-person-fill"></i> {{ authStore.user?.name }}
           </a>
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="#">Action</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><router-link class="dropdown-item" to="/profile">Profile</router-link></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
+            <li><button class="dropdown-item" @click="logoutUser()">Logout</button></li>
           </ul>
         </li>
         <li class="nav-item">
@@ -38,7 +41,46 @@
 </template>
 
 <script setup>
+import { BASE_URL, headersConfig } from '@/helpers/config';
+import { useAuthStore } from '@/stores/useAuthStore';
+import axios from 'axios';
+import { onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 
+
+const authStore = useAuthStore();
+const router = useRouter();
+
+const logoutUser = async() => {
+  authStore.isLoading = true
+  try {
+    const response = await axios.get(`${BASE_URL}/api/user/logout`,headersConfig(authStore.access_token));
+    authStore.clearAuth();
+    router.push('/login');
+  } catch (error) {
+    console.log(error);
+  }finally{
+    authStore.isLoading = false
+  }
+};
+
+const takeCurrenUser = async() => {
+  try {
+    const response = await axios.get(`${BASE_URL}/api/user`,headersConfig(authStore.access_token));
+    authStore.setUser(response.data.user)
+    authStore.setAccessToken(response.data.access_token)
+    authStore.setRoles(response.data.user.roles)
+    authStore.setLoggedIn()
+  } catch (error) {
+    console.log(error);
+    authStore.clearAuth();
+    router.push('/login');
+  }
+}
+
+onMounted(()=>{
+  takeCurrenUser();
+})
 </script>
 
 <style scoped>

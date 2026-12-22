@@ -1,6 +1,6 @@
 <template>
   <div>
-    <ul v-for="(errors,index) in data.validationErrors" :key="index" class="listType">
+    <ul v-for="(errors,index) in validationErrors" :key="index" class="listType">
       <li class="alert alert-danger" v-for="(error,index) in errors" :key="index">
         {{ error }}
       </li>

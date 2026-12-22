@@ -70,7 +70,7 @@ class ProductController extends Controller
     public function getProductDetail(Product $product)
     {
         return ProductResource::make(
-            $product->load(['category', 'colors', 'sizes'])->latest()->get()
+            $product->load(['category', 'colors', 'sizes'])
         );
     }
 }

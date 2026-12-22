@@ -1,7 +1,7 @@
 <template>
   <nav class="navbar navbar-expand-lg bg-body-tertiary border border-black shadow">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">Navbar</a>
+    <a class="navbar-brand" href="/">Navbar</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -12,6 +12,9 @@
         </li>
         <li class="nav-item">
           <router-link class="nav-link active" aria-current="page" to="/register">Register</router-link>
+        </li>
+        <li class="nav-item">
+          <router-link class="nav-link active" aria-current="page" to="/cart"><i class="bi bi-cart-fill"></i> Cart ({{ cartStore.cartItems?.length }})</router-link>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#">Link</a>
@@ -32,8 +35,8 @@
         </li>
       </ul>
       <form class="d-flex" role="search">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-        <button class="btn btn-outline-success" type="submit">Search</button>
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" v-model="productTerm"/>
+        <button class="btn btn-outline-success" @click="productStore.getAllProductsByTerm(productTerm)">Search</button>
       </form>
     </div>
   </div>
@@ -43,13 +46,18 @@
 <script setup>
 import { BASE_URL, headersConfig } from '@/helpers/config';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { useCartStore } from '@/stores/useCartStore';
+import { useProductStore } from '@/stores/useProductStore';
 import axios from 'axios';
-import { onMounted } from 'vue';
+import { onMounted, reactive } from 'vue';
 import { useRouter } from 'vue-router';
 
 
 const authStore = useAuthStore();
 const router = useRouter();
+const productStore = useProductStore();
+const productTerm = reactive("");
+const cartStore = useCartStore();
 
 const logoutUser = async() => {
   authStore.isLoading = true

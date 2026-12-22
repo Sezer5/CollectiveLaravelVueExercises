@@ -1,5 +1,5 @@
 <template>
-        <div class="col-md-4 px-3">
+        <div class="col-md-3">
           <div class="w-100">
               <img :src="authStore.user?.profile_image ? `${BASE_URL}/`+authStore.user?.profile_image : 'https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original'" class="w-100 border">
           </div>

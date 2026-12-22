@@ -11,51 +11,44 @@
       <ul class="list-unstyled ps-0">
         <li class="mb-1">
           <button class="btn btn-toggle d-inline-flex align-items-center rounded border-0 collapsed"
-            data-bs-toggle="collapse" data-bs-target="#home-collapse" aria-expanded="true">
-            Home
+            data-bs-toggle="collapse" data-bs-target="#categories-collapse" aria-expanded="true">
+            Categories
           </button>
-          <div class="collapse show" id="home-collapse">
+          <div class="collapse show" id="categories-collapse">
             <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</a></li>
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Updates</a></li>
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Reports</a></li>
+              <li v-for="category in productStore.categories" :key="category.id" @click="productStore.getAllProductsByCategory(category.slug)"><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded" >{{ category.name }}</a></li>
+              
             </ul>
           </div>
         </li>
 
         <li class="mb-1">
           <button class="btn btn-toggle d-inline-flex align-items-center rounded border-0 collapsed"
-            data-bs-toggle="collapse" data-bs-target="#dashboard-collapse" aria-expanded="false">
-            Dashboard
+            data-bs-toggle="collapse" data-bs-target="#colors-collapse" aria-expanded="false">
+            Colors
           </button>
-          <div class="collapse" id="dashboard-collapse">
+          <div class="collapse" id="colors-collapse">
             <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Overview</a></li>
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Weekly</a></li>
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Monthly</a></li>
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Annually</a></li>
+              <li v-for="color in productStore.colors" :key="color.id" @click="productStore.getAllProductsByColor(color.slug)"><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded" >{{ color.name }}</a></li>
             </ul>
           </div>
         </li>
 
         <li class="mb-1">
           <button class="btn btn-toggle d-inline-flex align-items-center rounded border-0 collapsed"
-            data-bs-toggle="collapse" data-bs-target="#orders-collapse" aria-expanded="false">
-            Orders
+            data-bs-toggle="collapse" data-bs-target="#sizes-collapse" aria-expanded="false">
+            Sizes
           </button>
-          <div class="collapse" id="orders-collapse">
+          <div class="collapse" id="sizes-collapse">
             <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">New</a></li>
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Processed</a></li>
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Shipped</a></li>
-              <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Returned</a></li>
+              <li v-for="size in productStore.sizes" :key="size.id" @click="productStore.getAllProductsBySize(size.slug)"><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded" >{{ size.name }}</a></li>
             </ul>
           </div>
         </li>
 
         <li class="border-top my-3"></li>
 
-        <li class="mb-1">
+        <!-- <li class="mb-1">
           <button class="btn btn-toggle d-inline-flex align-items-center rounded border-0 collapsed"
             data-bs-toggle="collapse" data-bs-target="#account-collapse" aria-expanded="false">
             Account
@@ -68,13 +61,17 @@
               <li><a href="#" class="link-body-emphasis d-inline-flex text-decoration-none rounded">Sign out</a></li>
             </ul>
           </div>
-        </li>
+        </li> -->
       </ul>
     </div>
   </div>
 </template>
 
 <script setup>
+import { useProductStore } from '@/stores/useProductStore';
+
+
+const productStore = useProductStore();
 
 </script>
 

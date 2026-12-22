@@ -1,10 +1,10 @@
 <template>
-  <div>
+  <div class="border-box">
     <Navbar />
     <div class="col-md-12 mt-4 d-flex justify-content-between">
       <Sidebar />
-      <div class="w-100 card mx-2 shadow">
-        <div class="col-md-12 d-flex justify-content-between m-3">
+      <div class="w-100 card shadow">
+        <div class="col-md-12 d-flex justify-content-around py-3">
           <Profile_image />
           <Profile_info />
         </div>
@@ -24,5 +24,7 @@ import Profile_info from './Profile_info.vue';
 </script>
 
 <style scoped>
-
+.border-box{
+  box-sizing: content-box;
+}
 </style>
